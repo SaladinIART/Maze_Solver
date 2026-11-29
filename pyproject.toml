@@ -12,6 +12,7 @@ license = { file = "LICENSE" }
 [project.optional-dependencies]
 viewer = ["pygame-ce"]
 test = ["pytest", "pygame-ce"] # pygame-ce for the viewer tests
+docs = ["pillow", "pygame-ce"] # to rebuild docs/solvers.gif
 
 [tool.setuptools]
 packages = ["maze_solver", "maze_solver.solvers"]

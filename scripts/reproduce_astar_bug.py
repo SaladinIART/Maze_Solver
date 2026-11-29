@@ -32,6 +32,7 @@ ORIGINAL_ROWS = 28  # v1.31 accepts y < 560, two rows more than its maze has
 WALL_CHANCE = 0.3
 GRIDS_PER_SEED = 1000
 SEEDS = [1, 2, 3, 4, 5]
+EXAMPLE = ["..#..", ".....", "...#."]  # small enough to follow by hand
 
 
 def load_original():
@@ -172,6 +173,37 @@ def measure_seed(original, seed):
     }
 
 
+def add_up(seeds):
+    solvable = sum(one["solvable"] for one in seeds)
+    longer = sum(one["shipped_longer_than_shortest"] for one in seeds)
+    return {
+        "solvable": solvable,
+        "shipped_longer_than_shortest": longer,
+        "shipped_longer_percent": round(100 * longer / solvable, 1),
+        "shipped_worst_extra_steps": max(one["shipped_worst_extra_steps"] for one in seeds),
+        "cell_units_longer_than_shortest": sum(one["cell_units_longer_than_shortest"] for one in seeds),
+    }
+
+
+def measure_example(original):
+    """The fault on a tiny grid. A path entry such as 41 is the cell x=4, y=1."""
+    cells = [[int(mark == "#") for mark in row] for row in EXAMPLE]
+    grid = [row + [1] * (COLS - len(row)) for row in cells]  # walls up to v1.31's width
+    start, goal = (0, 0), (len(EXAMPLE[0]) - 1, len(EXAMPLE) - 1)
+
+    def run(cell_units):
+        steps, expanded = original.run("a_star", grid, start, goal, cell_units)
+        path = ["".join(str(v // CELL) for v in cell) for cell in original.path]
+        return {"steps": steps, "expanded": expanded, "path_xy": " ".join(path)}
+
+    return {
+        "grid": EXAMPLE,
+        "shortest": true_distance(cells, start, goal),
+        "a_star_shipped": run(False),
+        "a_star_cell_units": run(True),
+    }
+
+
 def measure_built_in(original):
     grid = original.ns["complex_maze"]
     start, goal = (tuple(v // CELL for v in original.ns[k]) for k in ("start_pos", "goal_pos"))
@@ -190,10 +222,13 @@ def main():
     args = parser.parse_args()
 
     original = Original()
+    seeds = [measure_seed(original, seed) for seed in SEEDS]
     results = {
         "source": f"{SOURCE} at {COMMIT[:7]}",
         "setup": f"{COLS}x{ROWS} grids, {WALL_CHANCE:.0%} walls, corner to corner, 4 directions",
-        "random_grids": [measure_seed(original, seed) for seed in SEEDS],
+        "random_grids": seeds,
+        "all_seeds": add_up(seeds),
+        "example": measure_example(original),
         "built_in_maze": measure_built_in(original),
     }
     text = json.dumps(results, indent=2) + "\n"

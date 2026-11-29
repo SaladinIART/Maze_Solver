@@ -48,6 +48,31 @@
       "cell_units_longer_than_shortest": 0
     }
   ],
+  "all_seeds": {
+    "solvable": 2512,
+    "shipped_longer_than_shortest": 2369,
+    "shipped_longer_percent": 94.3,
+    "shipped_worst_extra_steps": 32,
+    "cell_units_longer_than_shortest": 0
+  },
+  "example": {
+    "grid": [
+      "..#..",
+      ".....",
+      "...#."
+    ],
+    "shortest": 6,
+    "a_star_shipped": {
+      "steps": 8,
+      "expanded": 9,
+      "path_xy": "00 01 02 12 22 21 31 41 42"
+    },
+    "a_star_cell_units": {
+      "steps": 6,
+      "expanded": 11,
+      "path_xy": "00 01 11 21 31 41 42"
+    }
+  },
   "built_in_maze": {
     "bfs": {
       "steps": 69,
