@@ -21,6 +21,7 @@ def solve(name, rows, start, goal, diagonal=False):
     result = SOLVERS[name](grid, start, goal, diagonal=diagonal, on_expand=seen.append)
     assert result.expanded == len(seen), "on_expand must be called once per expanded cell"
     assert all(grid.is_free(cell) for cell in seen), "expanded a wall"
+    assert len(set(seen)) == len(seen), "expanded a cell twice"
     if result.found:
         assert result.path[0] == start and result.path[-1] == goal
         assert len(set(result.path)) == len(result.path), "path visits a cell twice"
@@ -135,6 +136,28 @@ def test_terrain_cheaper_than_one(name, diagonal):
     # the corner. The move up does not: a diagonal into a cost-1 cell costs more.
     expected = 2**0.5 * 0.1 + 5 * 0.1 + 1 if diagonal else 7 * 0.1 + 1
     assert result.cost == pytest.approx(expected)
+
+
+@both_modes
+@pytest.mark.parametrize("costs", [(1, 2, 5), (4, 6, 9), (0.2, 0.5, 3)], ids=["low", "high", "fractional"])
+def test_astar_agrees_with_dijkstra_on_terrain(diagonal, costs):
+    """Larger maps than the reference tests, with costs above and below 1."""
+    rng = random.Random(3)
+    start, goal = (0, 0), (39, 29)
+    solved = 0
+    for _ in range(40):
+        cells = [(x, y) for x in range(40) for y in range(30)]
+        walls = {c for c in cells if c not in (start, goal) and rng.random() < 0.2}
+        grid = Grid(40, 30, walls, {c: rng.choice(costs) for c in cells})
+        a = SOLVERS["astar"](grid, start, goal, diagonal)
+        d = SOLVERS["dijkstra"](grid, start, goal, diagonal)
+        assert a.found == d.found
+        if a.found:
+            solved += 1
+            assert a.cost == pytest.approx(d.cost)
+            assert a.cost == pytest.approx(grid.path_cost(a.path, diagonal))
+            assert a.expanded <= d.expanded
+    assert solved >= 20
 
 
 def test_astar_expands_fewer_cells_than_dijkstra(plain_maps):
