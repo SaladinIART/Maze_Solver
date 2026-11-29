@@ -1,0 +1,69 @@
+{
+  "source": "Maze_Solver_v1.31.py at 85d28ce",
+  "setup": "28x26 grids, 30% walls, corner to corner, 4 directions",
+  "random_grids": [
+    {
+      "seed": 1,
+      "grids": 1000,
+      "solvable": 501,
+      "shipped_longer_than_shortest": 472,
+      "shipped_worst_extra_steps": 30,
+      "shipped_mean_extra_steps": 7.65,
+      "cell_units_longer_than_shortest": 0
+    },
+    {
+      "seed": 2,
+      "grids": 1000,
+      "solvable": 537,
+      "shipped_longer_than_shortest": 512,
+      "shipped_worst_extra_steps": 32,
+      "shipped_mean_extra_steps": 7.85,
+      "cell_units_longer_than_shortest": 0
+    },
+    {
+      "seed": 3,
+      "grids": 1000,
+      "solvable": 464,
+      "shipped_longer_than_shortest": 441,
+      "shipped_worst_extra_steps": 30,
+      "shipped_mean_extra_steps": 7.42,
+      "cell_units_longer_than_shortest": 0
+    },
+    {
+      "seed": 4,
+      "grids": 1000,
+      "solvable": 483,
+      "shipped_longer_than_shortest": 448,
+      "shipped_worst_extra_steps": 30,
+      "shipped_mean_extra_steps": 7.77,
+      "cell_units_longer_than_shortest": 0
+    },
+    {
+      "seed": 5,
+      "grids": 1000,
+      "solvable": 527,
+      "shipped_longer_than_shortest": 496,
+      "shipped_worst_extra_steps": 28,
+      "shipped_mean_extra_steps": 7.4,
+      "cell_units_longer_than_shortest": 0
+    }
+  ],
+  "built_in_maze": {
+    "bfs": {
+      "steps": 69,
+      "expanded": 397
+    },
+    "dfs": {
+      "steps": 125,
+      "expanded": 329
+    },
+    "a_star_shipped": {
+      "steps": 69,
+      "expanded": 352
+    },
+    "a_star_cell_units": {
+      "steps": 69,
+      "expanded": 346
+    }
+  }
+}
