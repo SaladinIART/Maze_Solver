@@ -228,7 +228,7 @@ def test_closes_during_a_search(viewer, event):
     pygame.event.post(event)
     viewer.run()
     assert not viewer.playback.finished
-    assert not pygame.get_init()
+    assert not pygame.display.get_init()
 
 
 @pytest.mark.parametrize("arguments", [["--size", "6x7"], ["--size", "big"], ["--size", "101x71"], ["--speed", "0"]])

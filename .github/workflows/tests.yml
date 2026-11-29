@@ -28,3 +28,4 @@ jobs:
       - run: pip install -e ".[test]"
       - run: pytest -ra
       - run: python scripts/reproduce_astar_bug.py --check
+      - run: python scripts/benchmark.py --check # cost and nodes only; times differ by machine

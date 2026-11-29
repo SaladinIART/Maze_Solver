@@ -51,7 +51,8 @@ class Viewer:
         self.speed = speed  # expanded cells per second, the same for every solver
         self.playback: Playback | None = None
         self.running = True
-        pygame.init()
+        pygame.display.init()  # not pygame.init(), which also starts sound and joysticks
+        pygame.font.init()
         pygame.display.set_caption("Maze Solver")
         self.font = pygame.font.Font(None, 24)
         self.small = pygame.font.Font(None, 20)
