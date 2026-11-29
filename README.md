@@ -1,4 +1,4 @@
-> **v2.0 is being rebuilt on this branch.** The solvers here are not written yet, and the
+> **v2.0 is being rebuilt on this branch.** BFS, DFS and A* are written, Dijkstra is not, and the
 > sections below still describe v1.31. The original scripts are at
 > [commit 85d28ce](https://github.com/SaladinIART/Maze_Solver/tree/85d28ce1f492994a2a5bd86ea1b38b93c7ffaf18).
 
