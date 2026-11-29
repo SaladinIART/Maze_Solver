@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maze-solver"
+version = "2.0.0.dev0"
+description = "BFS, DFS, A* and Dijkstra path planning on grids"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[project.optional-dependencies]
+viewer = ["pygame-ce"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["maze_solver", "maze_solver.solvers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
