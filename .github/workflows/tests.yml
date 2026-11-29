@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main, "v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.10" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the v1.31 measurement reads an old commit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[test]"
+      - run: pytest -ra
+      - run: python scripts/reproduce_astar_bug.py --check
+      - run: python scripts/benchmark.py --check # cost and nodes only; times differ by machine

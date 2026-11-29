@@ -1,0 +1,523 @@
+{
+  "machine": {
+    "processor": "11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz",
+    "system": "Windows 11",
+    "python": "CPython 3.13.5",
+    "date": "2026-11-30"
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "runs": 5,
+  "groups": [
+    {
+      "maps": "Original maze 28x26",
+      "directions": 4,
+      "count": 1,
+      "solvers": {
+        "bfs": {
+          "cost": 69.0,
+          "cheapest": 1,
+          "steps": 69.0,
+          "nodes": 397.0,
+          "ms": 0.664
+        },
+        "dfs": {
+          "cost": 125.0,
+          "cheapest": 0,
+          "steps": 125.0,
+          "nodes": 329.0,
+          "ms": 0.66
+        },
+        "astar": {
+          "cost": 69.0,
+          "cheapest": 1,
+          "steps": 69.0,
+          "nodes": 334.0,
+          "ms": 0.972
+        },
+        "dijkstra": {
+          "cost": 69.0,
+          "cheapest": 1,
+          "steps": 69.0,
+          "nodes": 401.0,
+          "ms": 0.772
+        }
+      }
+    },
+    {
+      "maps": "Original maze 28x26",
+      "directions": 8,
+      "count": 1,
+      "solvers": {
+        "bfs": {
+          "cost": 64.314,
+          "cheapest": 1,
+          "steps": 61.0,
+          "nodes": 401.0,
+          "ms": 1.632
+        },
+        "dfs": {
+          "cost": 94.255,
+          "cheapest": 0,
+          "steps": 81.0,
+          "nodes": 343.0,
+          "ms": 1.457
+        },
+        "astar": {
+          "cost": 64.314,
+          "cheapest": 1,
+          "steps": 61.0,
+          "nodes": 344.0,
+          "ms": 2.121
+        },
+        "dijkstra": {
+          "cost": 64.314,
+          "cheapest": 1,
+          "steps": 61.0,
+          "nodes": 402.0,
+          "ms": 1.778
+        }
+      }
+    },
+    {
+      "maps": "Looped maze 41x31",
+      "directions": 4,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 100.6,
+          "cheapest": 20,
+          "steps": 100.6,
+          "nodes": 650.15,
+          "ms": 0.997
+        },
+        "dfs": {
+          "cost": 220.8,
+          "cheapest": 0,
+          "steps": 220.8,
+          "nodes": 457.7,
+          "ms": 0.907
+        },
+        "astar": {
+          "cost": 100.6,
+          "cheapest": 20,
+          "steps": 100.6,
+          "nodes": 357.1,
+          "ms": 0.901
+        },
+        "dijkstra": {
+          "cost": 100.6,
+          "cheapest": 20,
+          "steps": 100.6,
+          "nodes": 652.55,
+          "ms": 1.147
+        }
+      }
+    },
+    {
+      "maps": "Looped maze 41x31",
+      "directions": 8,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 100.6,
+          "cheapest": 20,
+          "steps": 100.6,
+          "nodes": 650.15,
+          "ms": 1.795
+        },
+        "dfs": {
+          "cost": 220.8,
+          "cheapest": 0,
+          "steps": 220.8,
+          "nodes": 457.7,
+          "ms": 1.623
+        },
+        "astar": {
+          "cost": 100.6,
+          "cheapest": 20,
+          "steps": 100.6,
+          "nodes": 454.3,
+          "ms": 1.812
+        },
+        "dijkstra": {
+          "cost": 100.6,
+          "cheapest": 20,
+          "steps": 100.6,
+          "nodes": 652.55,
+          "ms": 1.861
+        }
+      }
+    },
+    {
+      "maps": "Random obstacles 41x31",
+      "directions": 4,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 74.7,
+          "cheapest": 20,
+          "steps": 74.7,
+          "nodes": 841.05,
+          "ms": 1.276
+        },
+        "dfs": {
+          "cost": 191.8,
+          "cheapest": 0,
+          "steps": 191.8,
+          "nodes": 552.85,
+          "ms": 1.063
+        },
+        "astar": {
+          "cost": 74.7,
+          "cheapest": 20,
+          "steps": 74.7,
+          "nodes": 272.75,
+          "ms": 0.856
+        },
+        "dijkstra": {
+          "cost": 74.7,
+          "cheapest": 20,
+          "steps": 74.7,
+          "nodes": 843.85,
+          "ms": 1.61
+        }
+      }
+    },
+    {
+      "maps": "Random obstacles 41x31",
+      "directions": 8,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 65.657,
+          "cheapest": 19,
+          "steps": 59.05,
+          "nodes": 834.45,
+          "ms": 3.043
+        },
+        "dfs": {
+          "cost": 175.654,
+          "cheapest": 0,
+          "steps": 146.7,
+          "nodes": 494.45,
+          "ms": 2.175
+        },
+        "astar": {
+          "cost": 65.615,
+          "cheapest": 20,
+          "steps": 59.05,
+          "nodes": 409.85,
+          "ms": 2.337
+        },
+        "dijkstra": {
+          "cost": 65.615,
+          "cheapest": 20,
+          "steps": 59.05,
+          "nodes": 838.6,
+          "ms": 3.401
+        }
+      }
+    },
+    {
+      "maps": "Weighted rooms 41x31",
+      "directions": 4,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 242.0,
+          "cheapest": 0,
+          "steps": 70.0,
+          "nodes": 981.0,
+          "ms": 1.608
+        },
+        "dfs": {
+          "cost": 1009.75,
+          "cheapest": 0,
+          "steps": 277.6,
+          "nodes": 522.85,
+          "ms": 1.269
+        },
+        "astar": {
+          "cost": 179.9,
+          "cheapest": 20,
+          "steps": 73.9,
+          "nodes": 817.1,
+          "ms": 2.282
+        },
+        "dijkstra": {
+          "cost": 179.9,
+          "cheapest": 20,
+          "steps": 73.5,
+          "nodes": 931.2,
+          "ms": 1.972
+        }
+      }
+    },
+    {
+      "maps": "Weighted rooms 41x31",
+      "directions": 8,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 217.745,
+          "cheapest": 0,
+          "steps": 54.5,
+          "nodes": 980.35,
+          "ms": 4.059
+        },
+        "dfs": {
+          "cost": 729.2,
+          "cheapest": 0,
+          "steps": 150.65,
+          "nodes": 428.85,
+          "ms": 2.238
+        },
+        "astar": {
+          "cost": 160.76,
+          "cheapest": 20,
+          "steps": 60.75,
+          "nodes": 847.2,
+          "ms": 5.108
+        },
+        "dijkstra": {
+          "cost": 160.76,
+          "cheapest": 20,
+          "steps": 60.75,
+          "nodes": 940.3,
+          "ms": 4.444
+        }
+      }
+    },
+    {
+      "maps": "Looped maze 99x71",
+      "directions": 4,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 239.8,
+          "cheapest": 20,
+          "steps": 239.8,
+          "nodes": 3677.85,
+          "ms": 5.564
+        },
+        "dfs": {
+          "cost": 1071.8,
+          "cheapest": 0,
+          "steps": 1071.8,
+          "nodes": 2669.2,
+          "ms": 5.384
+        },
+        "astar": {
+          "cost": 239.8,
+          "cheapest": 20,
+          "steps": 239.8,
+          "nodes": 2217.4,
+          "ms": 5.966
+        },
+        "dijkstra": {
+          "cost": 239.8,
+          "cheapest": 20,
+          "steps": 239.8,
+          "nodes": 3681.0,
+          "ms": 7.022
+        }
+      }
+    },
+    {
+      "maps": "Looped maze 99x71",
+      "directions": 8,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 239.8,
+          "cheapest": 20,
+          "steps": 239.8,
+          "nodes": 3677.85,
+          "ms": 9.888
+        },
+        "dfs": {
+          "cost": 1071.8,
+          "cheapest": 0,
+          "steps": 1071.8,
+          "nodes": 2669.2,
+          "ms": 9.436
+        },
+        "astar": {
+          "cost": 239.8,
+          "cheapest": 20,
+          "steps": 239.8,
+          "nodes": 2793.0,
+          "ms": 11.851
+        },
+        "dijkstra": {
+          "cost": 239.8,
+          "cheapest": 20,
+          "steps": 239.8,
+          "nodes": 3681.0,
+          "ms": 11.487
+        }
+      }
+    },
+    {
+      "maps": "Random obstacles 99x71",
+      "directions": 4,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 172.1,
+          "cheapest": 20,
+          "steps": 172.1,
+          "nodes": 4768.55,
+          "ms": 7.314
+        },
+        "dfs": {
+          "cost": 902.3,
+          "cheapest": 0,
+          "steps": 902.3,
+          "nodes": 2962.5,
+          "ms": 5.838
+        },
+        "astar": {
+          "cost": 172.1,
+          "cheapest": 20,
+          "steps": 172.1,
+          "nodes": 1525.9,
+          "ms": 5.19
+        },
+        "dijkstra": {
+          "cost": 172.1,
+          "cheapest": 20,
+          "steps": 172.1,
+          "nodes": 4770.05,
+          "ms": 10.363
+        }
+      }
+    },
+    {
+      "maps": "Random obstacles 99x71",
+      "directions": 8,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 151.127,
+          "cheapest": 9,
+          "steps": 134.6,
+          "nodes": 4763.3,
+          "ms": 19.029
+        },
+        "dfs": {
+          "cost": 997.926,
+          "cheapest": 0,
+          "steps": 819.4,
+          "nodes": 2559.8,
+          "ms": 13.05
+        },
+        "astar": {
+          "cost": 150.728,
+          "cheapest": 20,
+          "steps": 135.05,
+          "nodes": 2547.5,
+          "ms": 16.672
+        },
+        "dijkstra": {
+          "cost": 150.728,
+          "cheapest": 20,
+          "steps": 135.05,
+          "nodes": 4767.35,
+          "ms": 22.577
+        }
+      }
+    },
+    {
+      "maps": "Weighted rooms 99x71",
+      "directions": 4,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 594.4,
+          "cheapest": 0,
+          "steps": 168.0,
+          "nodes": 5359.0,
+          "ms": 9.495
+        },
+        "dfs": {
+          "cost": 5166.55,
+          "cheapest": 0,
+          "steps": 1416.5,
+          "nodes": 3126.8,
+          "ms": 7.862
+        },
+        "astar": {
+          "cost": 397.15,
+          "cheapest": 20,
+          "steps": 180.5,
+          "nodes": 4981.0,
+          "ms": 16.185
+        },
+        "dijkstra": {
+          "cost": 397.15,
+          "cheapest": 20,
+          "steps": 180.4,
+          "nodes": 5314.75,
+          "ms": 13.649
+        }
+      }
+    },
+    {
+      "maps": "Weighted rooms 99x71",
+      "directions": 8,
+      "count": 20,
+      "solvers": {
+        "bfs": {
+          "cost": 510.795,
+          "cheapest": 0,
+          "steps": 129.1,
+          "nodes": 5358.55,
+          "ms": 23.954
+        },
+        "dfs": {
+          "cost": 2514.881,
+          "cheapest": 0,
+          "steps": 536.25,
+          "nodes": 2026.7,
+          "ms": 10.984
+        },
+        "astar": {
+          "cost": 352.001,
+          "cheapest": 20,
+          "steps": 145.35,
+          "nodes": 4997.15,
+          "ms": 33.044
+        },
+        "dijkstra": {
+          "cost": 352.001,
+          "cheapest": 20,
+          "steps": 145.35,
+          "nodes": 5322.0,
+          "ms": 28.266
+        }
+      }
+    }
+  ]
+}
