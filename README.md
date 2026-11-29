@@ -1,5 +1,6 @@
-> **v2.0 is being rebuilt on this branch.** The solvers and maps are written; the viewer is not, and the
-> sections below still describe v1.31. The original scripts are at
+> **v2.0 is being rebuilt on this branch.** The solvers, maps and viewer are written; the
+> sections below still describe v1.31. To run the viewer: `pip install -e ".[viewer]"`, then
+> `python -m maze_solver.viewer`. The original scripts are at
 > [commit 85d28ce](https://github.com/SaladinIART/Maze_Solver/tree/85d28ce1f492994a2a5bd86ea1b38b93c7ffaf18).
 
 Maze_Solver
